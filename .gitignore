@@ -1,0 +1,10 @@
+# Data is downloaded by src/download_data.py, never committed
+data/raw/
+models/
+# Environments
+.conda-env/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store

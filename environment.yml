@@ -1,0 +1,9 @@
+name: fraud-ulb
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - llvm-openmp
+  - pip
+  - pip:
+      - -r requirements.txt

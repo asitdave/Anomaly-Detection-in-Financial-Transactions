@@ -1,0 +1,17 @@
+# Pinned versions used to produce reports/metrics.json (Python 3.12).
+# macOS: xgboost needs an OpenMP runtime -> use environment.yml (conda-forge llvm-openmp) or `brew install libomp`.
+numpy==2.5.4
+pandas==3.1.1
+pyarrow==26.0.1
+scipy==1.18.1
+scikit-learn==1.9.1
+imbalanced-learn==0.14.2
+xgboost==3.4.1
+shap==0.54.1
+matplotlib==3.11.2
+seaborn==0.13.2
+requests==2.34.2
+jupyter==1.1.1
+nbconvert==7.17.2
+nbclient==0.11.0
+ipykernel==7.4.0

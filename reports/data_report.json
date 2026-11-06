@@ -1,0 +1,72 @@
+{
+  "source": {
+    "name": "ULB credit-card fraud (Dal Pozzolo et al. 2015)",
+    "openml_id": 1597,
+    "url": "https://openml.org/data/v1/download/1673544/creditcard.arff",
+    "md5": "178bcf9bb1f31a3dfe12d0e577884add"
+  },
+  "validation": {
+    "n_rows": 284807,
+    "n_columns": 31,
+    "n_nulls": 0,
+    "n_fraud": 492,
+    "fraud_rate": 0.001727485630620034,
+    "n_exact_duplicate_rows": 1081,
+    "n_fraud_among_duplicates": 19,
+    "n_label_conflicting_duplicate_groups": 0,
+    "n_zero_amount": 1825,
+    "time_span_hours": 47.99777777777778
+  },
+  "deduplication": {
+    "policy": "drop exact duplicate rows, keep first",
+    "rows_removed": 1081,
+    "frauds_removed": 19,
+    "rows_after": 283726,
+    "frauds_after": 473
+  },
+  "splits": {
+    "train": {
+      "n_rows": 198607,
+      "n_fraud": 366,
+      "fraud_rate": 0.0018428353482002145,
+      "time_start_h": 0.0,
+      "time_end_h": 36.918,
+      "duration_hours": 36.918,
+      "fraud_amount_eur": 44026.4
+    },
+    "validation": {
+      "n_rows": 42558,
+      "n_fraud": 55,
+      "fraud_rate": 0.0012923539640020678,
+      "time_start_h": 36.918,
+      "time_end_h": 42.033,
+      "duration_hours": 5.115,
+      "fraud_amount_eur": 8396.11
+    },
+    "test": {
+      "n_rows": 42561,
+      "n_fraud": 52,
+      "fraud_rate": 0.0012217758041399402,
+      "time_start_h": 42.033,
+      "time_end_h": 47.998,
+      "duration_hours": 5.964,
+      "fraud_amount_eur": 6168.88
+    }
+  },
+  "eda": {
+    "amount_median_legit": 22.0,
+    "amount_median_fraud": 9.82,
+    "top_effect_sizes": {
+      "V14": -2.228,
+      "V4": 1.985,
+      "V12": -1.848,
+      "V11": 1.844,
+      "V10": -1.603,
+      "V16": -1.445,
+      "V3": -1.35,
+      "V9": -1.325,
+      "V17": -1.307,
+      "V2": 1.089
+    }
+  }
+}
