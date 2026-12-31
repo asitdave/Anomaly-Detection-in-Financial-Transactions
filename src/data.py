@@ -65,6 +65,21 @@ def time_split(df, train_frac=config.TRAIN_FRAC, val_frac=config.VAL_FRAC):
     return train, val, test
 
 
+def forward_windows(df, first_test_hour=18, hours=6):
+    """Yield (start_hour, train, val, test) for consecutive test windows.
+
+    Validation is the window just before the test window and train is everything
+    earlier, so each window only ever uses its own past."""
+    hour = df["Time"] / 3600
+    for start in range(first_test_hour, 48, hours):
+        yield (
+            start,
+            df[hour < start - hours],
+            df[(hour >= start - hours) & (hour < start)],
+            df[(hour >= start) & (hour < start + hours)],
+        )
+
+
 def split_summary(splits):
     out = {}
     for name, d in splits.items():
