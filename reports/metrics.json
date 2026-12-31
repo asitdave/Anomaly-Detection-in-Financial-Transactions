@@ -69,16 +69,16 @@
       "amount_median_legit": 22.0,
       "amount_median_fraud": 9.82,
       "top_effect_sizes": {
-        "V14": -2.228,
-        "V4": 1.985,
-        "V12": -1.848,
-        "V11": 1.844,
-        "V10": -1.603,
-        "V16": -1.445,
-        "V3": -1.35,
-        "V9": -1.325,
-        "V17": -1.307,
-        "V2": 1.089
+        "V17": -8.092,
+        "V14": -7.522,
+        "V12": -6.348,
+        "V10": -5.186,
+        "V16": -4.671,
+        "V3": -4.545,
+        "V7": -4.289,
+        "V11": 3.695,
+        "V4": 3.197,
+        "V18": -2.597
       }
     }
   },
@@ -1462,13 +1462,13 @@
     }
   },
   "paired_bootstrap_test_pr_auc": {
-    "xgb_hybrid_if_minus_xgb_none": {
-      "delta": 0.008067881218018491,
+    "xgb_none_minus_rule_single_feature": {
+      "delta": 0.23259553091524554,
       "ci95": [
-        -0.002935290690246964,
-        0.023835305149124245
+        0.11548190530864258,
+        0.34241735058278605
       ],
-      "p_delta_le_0": 0.103
+      "p_delta_le_0": 0.0
     },
     "xgb_none_minus_logistic_regression": {
       "delta": 0.06265265997234737,
@@ -1493,6 +1493,14 @@
         0.004634197109963
       ],
       "p_delta_le_0": 0.834
+    },
+    "xgb_hybrid_if_minus_xgb_none": {
+      "delta": 0.008067881218018491,
+      "ci95": [
+        -0.002935290690246964,
+        0.023835305149124245
+      ],
+      "p_delta_le_0": 0.103
     }
   },
   "alert_budget_champion_test": {
@@ -1515,6 +1523,368 @@
       "k_in_test_window": 249,
       "precision": 0.1646586345381526,
       "recall": 0.7884615384615384
+    }
+  },
+  "forward_windows": {
+    "design": "5 consecutive 6-hour test windows, validation = previous 6 hours, train = everything earlier, XGBoost re-tuned per window",
+    "budget_per_window": 62,
+    "per_window": [
+      {
+        "window": "18-24h",
+        "model": "Best-feature rule",
+        "frauds": 55,
+        "PR-AUC": 0.4645984119542877,
+        "alerts": 162,
+        "caught": 41,
+        "savings": 5896.43,
+        "caught (budget)": 30,
+        "savings (budget)": 4150.72,
+        "at risk": 8645.750000000002
+      },
+      {
+        "window": "18-24h",
+        "model": "Logistic regression",
+        "frauds": 55,
+        "PR-AUC": 0.5710377504799375,
+        "alerts": 50,
+        "caught": 32,
+        "savings": 4789.47,
+        "caught (budget)": 36,
+        "savings (budget)": 5043.75,
+        "at risk": 8645.750000000002
+      },
+      {
+        "window": "18-24h",
+        "model": "Isolation Forest",
+        "frauds": 55,
+        "PR-AUC": 0.05045730000555523,
+        "alerts": 480,
+        "caught": 21,
+        "savings": 2085.26,
+        "caught (budget)": 6,
+        "savings (budget)": 563.0699999999999,
+        "at risk": 8645.750000000002
+      },
+      {
+        "window": "18-24h",
+        "model": "XGBoost",
+        "frauds": 55,
+        "PR-AUC": 0.7063302294712218,
+        "alerts": 48,
+        "caught": 39,
+        "savings": 6471.0,
+        "caught (budget)": 41,
+        "savings (budget)": 6403.0,
+        "at risk": 8645.750000000002
+      },
+      {
+        "window": "24-30h",
+        "model": "Best-feature rule",
+        "frauds": 60,
+        "PR-AUC": 0.7505109084598622,
+        "alerts": 45,
+        "caught": 36,
+        "savings": 1679.05,
+        "caught (budget)": 44,
+        "savings (budget)": 2644.01,
+        "at risk": 4966.640000000001
+      },
+      {
+        "window": "24-30h",
+        "model": "Logistic regression",
+        "frauds": 60,
+        "PR-AUC": 0.6783288091124309,
+        "alerts": 65,
+        "caught": 42,
+        "savings": 2657.96,
+        "caught (budget)": 42,
+        "savings (budget)": 2672.96,
+        "at risk": 4966.640000000001
+      },
+      {
+        "window": "24-30h",
+        "model": "Isolation Forest",
+        "frauds": 60,
+        "PR-AUC": 0.5787667291788509,
+        "alerts": 201,
+        "caught": 51,
+        "savings": 1856.8400000000001,
+        "caught (budget)": 37,
+        "savings (budget)": 1395.1200000000001,
+        "at risk": 4966.640000000001
+      },
+      {
+        "window": "24-30h",
+        "model": "XGBoost",
+        "frauds": 60,
+        "PR-AUC": 0.8228103494865449,
+        "alerts": 50,
+        "caught": 44,
+        "savings": 2654.87,
+        "caught (budget)": 50,
+        "savings (budget)": 2750.6,
+        "at risk": 4966.640000000001
+      },
+      {
+        "window": "30-36h",
+        "model": "Best-feature rule",
+        "frauds": 27,
+        "PR-AUC": 0.4646929388556564,
+        "alerts": 65,
+        "caught": 20,
+        "savings": 845.78,
+        "caught (budget)": 19,
+        "savings (budget)": 859.78,
+        "at risk": 4744.169999999999
+      },
+      {
+        "window": "30-36h",
+        "model": "Logistic regression",
+        "frauds": 27,
+        "PR-AUC": 0.639073098238305,
+        "alerts": 256,
+        "caught": 21,
+        "savings": -28.99999999999997,
+        "caught (budget)": 21,
+        "savings (budget)": 941.0,
+        "at risk": 4744.169999999999
+      },
+      {
+        "window": "30-36h",
+        "model": "Isolation Forest",
+        "frauds": 27,
+        "PR-AUC": 0.0201905459520166,
+        "alerts": 330,
+        "caught": 7,
+        "savings": -1111.47,
+        "caught (budget)": 1,
+        "savings (budget)": -264.49,
+        "at risk": 4744.169999999999
+      },
+      {
+        "window": "30-36h",
+        "model": "XGBoost",
+        "frauds": 27,
+        "PR-AUC": 0.6864633508620365,
+        "alerts": 411,
+        "caught": 22,
+        "savings": -800.7799999999999,
+        "caught (budget)": 21,
+        "savings (budget)": 941.0,
+        "at risk": 4744.169999999999
+      },
+      {
+        "window": "36-42h",
+        "model": "Best-feature rule",
+        "frauds": 62,
+        "PR-AUC": 0.48851500635129547,
+        "alerts": 61,
+        "caught": 33,
+        "savings": 7584.57,
+        "caught (budget)": 33,
+        "savings (budget)": 7579.57,
+        "at risk": 10242.76
+      },
+      {
+        "window": "36-42h",
+        "model": "Logistic regression",
+        "frauds": 62,
+        "PR-AUC": 0.7945355346493134,
+        "alerts": 66,
+        "caught": 46,
+        "savings": 8027.870000000001,
+        "caught (budget)": 46,
+        "savings (budget)": 8047.870000000001,
+        "at risk": 10242.76
+      },
+      {
+        "window": "36-42h",
+        "model": "Isolation Forest",
+        "frauds": 62,
+        "PR-AUC": 0.030110674422204563,
+        "alerts": 0,
+        "caught": 0,
+        "savings": 0.0,
+        "caught (budget)": 0,
+        "savings (budget)": -310.0,
+        "at risk": 10242.76
+      },
+      {
+        "window": "36-42h",
+        "model": "XGBoost",
+        "frauds": 62,
+        "PR-AUC": 0.8316927336018656,
+        "alerts": 47,
+        "caught": 46,
+        "savings": 7127.83,
+        "caught (budget)": 49,
+        "savings (budget)": 8050.86,
+        "at risk": 10242.76
+      },
+      {
+        "window": "42-48h",
+        "model": "Best-feature rule",
+        "frauds": 52,
+        "PR-AUC": 0.5225076571430493,
+        "alerts": 39,
+        "caught": 27,
+        "savings": 1966.56,
+        "caught (budget)": 32,
+        "savings (budget)": 3393.8,
+        "at risk": 6168.880000000001
+      },
+      {
+        "window": "42-48h",
+        "model": "Logistic regression",
+        "frauds": 52,
+        "PR-AUC": 0.6918337714557214,
+        "alerts": 59,
+        "caught": 37,
+        "savings": 3252.8599999999997,
+        "caught (budget)": 39,
+        "savings (budget)": 3486.4799999999996,
+        "at risk": 6168.880000000001
+      },
+      {
+        "window": "42-48h",
+        "model": "Isolation Forest",
+        "frauds": 52,
+        "PR-AUC": 0.03985824857710358,
+        "alerts": 460,
+        "caught": 26,
+        "savings": 135.13999999999987,
+        "caught (budget)": 1,
+        "savings (budget)": -309.99,
+        "at risk": 6168.880000000001
+      },
+      {
+        "window": "42-48h",
+        "model": "XGBoost",
+        "frauds": 52,
+        "PR-AUC": 0.7512354079322981,
+        "alerts": 56,
+        "caught": 39,
+        "savings": 3516.4799999999996,
+        "caught (budget)": 39,
+        "savings (budget)": 3486.4799999999996,
+        "at risk": 6168.880000000001
+      }
+    ],
+    "overall": {
+      "Best-feature rule": {
+        "PR-AUC": 0.5381649845528302,
+        "alerts": 372,
+        "caught": 157,
+        "savings": 17972.39,
+        "caught (budget)": 158,
+        "savings (budget)": 18627.88
+      },
+      "Logistic regression": {
+        "PR-AUC": 0.6749617927871416,
+        "alerts": 496,
+        "caught": 178,
+        "savings": 18699.16,
+        "caught (budget)": 184,
+        "savings (budget)": 20192.06
+      },
+      "Isolation Forest": {
+        "PR-AUC": 0.14387669962714617,
+        "alerts": 1471,
+        "caught": 105,
+        "savings": 2965.7700000000004,
+        "caught (budget)": 45,
+        "savings (budget)": 1073.71
+      },
+      "XGBoost": {
+        "PR-AUC": 0.7597064142707934,
+        "alerts": 612,
+        "caught": 190,
+        "savings": 18969.4,
+        "caught (budget)": 200,
+        "savings (budget)": 21631.94
+      }
+    },
+    "paired_differences": {
+      "XGBoost vs Logistic regression": {
+        "PR-AUC": {
+          "delta": 0.0847446214836518,
+          "ci95": [
+            0.04514607456054929,
+            0.12716840496883053
+          ]
+        },
+        "savings": {
+          "delta": 270.2400000000016,
+          "ci95": [
+            -3223.0494999999996,
+            3854.859499999993
+          ]
+        },
+        "savings (budget)": {
+          "delta": 1439.8799999999974,
+          "ci95": [
+            -35.151999999999994,
+            4211.218
+          ]
+        }
+      },
+      "XGBoost vs Best-feature rule": {
+        "PR-AUC": {
+          "delta": 0.2215414297179632,
+          "ci95": [
+            0.16236310735782294,
+            0.2717324699466193
+          ]
+        },
+        "savings": {
+          "delta": 997.010000000002,
+          "ci95": [
+            -2832.2877499999995,
+            4793.547999999999
+          ]
+        },
+        "savings (budget)": {
+          "delta": 3004.0599999999977,
+          "ci95": [
+            597.2832500000001,
+            6287.071999999998
+          ]
+        }
+      }
+    },
+    "savings_by_budget": {
+      "Best-feature rule": {
+        "25": 10544.689999999999,
+        "40": 13560.26,
+        "62": 18627.88,
+        "100": 20058.15,
+        "125": 19436.37,
+        "250": 16754.8
+      },
+      "Logistic regression": {
+        "25": 9378.599999999999,
+        "40": 16975.57,
+        "62": 20192.06,
+        "100": 19511.91,
+        "125": 18902.66,
+        "250": 16927.82
+      },
+      "Isolation Forest": {
+        "25": -147.36,
+        "40": 250.00999999999988,
+        "62": 1073.71,
+        "100": 1515.6000000000001,
+        "125": 1108.8600000000001,
+        "250": 1063.75
+      },
+      "XGBoost": {
+        "25": 14119.64,
+        "40": 20315.72,
+        "62": 21631.94,
+        "100": 20926.190000000002,
+        "125": 20301.190000000002,
+        "250": 18101.02
+      }
     }
   },
   "calibration_test_brier": {
